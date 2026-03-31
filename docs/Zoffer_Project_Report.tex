@@ -1,0 +1,193 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+% Setup for hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Zoffer Beginner Technical Report},
+}
+
+% Code listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{black!5},   
+    commentstyle=\color{green!50!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{orange!80!black},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{\textbf{Zoffer: A Beginner's Guide to the Code}\\ \Large{Understanding How the Project is Built}}
+\author{Development Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\vspace*{1cm}
+\begin{abstract}
+Welcome to the Zoffer project! This document is written specifically for beginners. It explains how our AI Accounting landing page works behind the scenes. We will break down what React is, explain the core functions (like \texttt{useState} and \texttt{useEffect}) used in our code, show their syntax, and explain what each file in the project does in plain English.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction to the Technologies}
+Before diving into the code, let's understand the tools we used:
+\begin{itemize}
+    \item \textbf{React.js}: A popular JavaScript library. Instead of building one giant website, React lets us build small, reusable Lego blocks called "Components" (like a button, a navbar, or a chat window) and put them together.
+    \item \textbf{Vite}: This is just a tool that runs our React code super fast while we are building it.
+    \item \textbf{Tailwind CSS}: Instead of writing hundreds of lines of complex CSS, Tailwind gives us small helper words (like \texttt{text-center} or \texttt{font-bold}) that we can put directly in our HTML to style things quickly.
+\end{itemize}
+
+\section{Core React Concepts Used in Zoffer}
+Throughout the project, we use specific React ``Hooks''. You can think of Hooks as special built-in functions that give our components super-powers. Here is how they work:
+
+\subsection{1. \texttt{useState}: Remembering Information}
+\textbf{What is it?} \texttt{useState} allows our component to remember something, like whether a menu is open or closed, or which tab the user clicked. When this state changes, React automatically updates the screen.
+
+\textbf{Syntax:}
+\begin{lstlisting}[language=JavaScript]
+const [myVariable, setMyVariable] = useState(initialValue);
+\end{lstlisting}
+
+\textbf{How we used it in Zoffer:}
+In \texttt{Navbar.jsx}, we need to know if the mobile menu is open or not.
+\begin{lstlisting}[language=JavaScript]
+// We create a state called 'mobileOpen' starting as 'false'
+const [mobileOpen, setMobileOpen] = useState(false);
+
+// When the user clicks the hamburger icon, we change it:
+onClick={() => setMobileOpen(!mobileOpen)}
+\end{lstlisting}
+When \texttt{mobileOpen} becomes \texttt{true}, React redraws the Navbar and shows the mobile menu.
+
+\subsection{2. \texttt{useEffect}: Doing Things After Rendering}
+\textbf{What is it?} \texttt{useEffect} tells React: "Hey, after you draw this component on the screen, go do this side task." We use it for things like listening to user scrolling or setting up timers.
+
+\textbf{Syntax:}
+\begin{lstlisting}[language=JavaScript]
+useEffect(() => {
+  // Do something here...
+  
+  return () => {
+    // Clean up when leaving the page
+  };
+}, [dependencies]); // Only run when these variables change
+\end{lstlisting}
+
+\textbf{How we used it in Zoffer:}
+In \texttt{StickyWhatsApp.jsx}, we want a WhatsApp button to appear ONLY when the user scrolls down.
+\begin{lstlisting}[language=JavaScript]
+useEffect(() => {
+  // A function that checks if we scrolled past 400 pixels
+  const onScroll = () => setVisible(window.scrollY > 400);
+  
+  // Listen to the user's scroll wheel
+  window.addEventListener("scroll", onScroll);
+  
+  // Stop listening if they leave the page
+  return () => window.removeEventListener("scroll", onScroll);
+}, []); // The empty [] means exactly "run this once when the page loads"
+\end{lstlisting}
+
+\subsection{3. \texttt{useRef}: Directly Touching Elements}
+\textbf{What is it?} Normally in React, we don't manually touch HTML elements (like saying \texttt{document.getElementById}). Instead, we use \texttt{useRef} to grab a direct "reference" to a specific element on the screen.
+
+\textbf{Syntax:}
+\begin{lstlisting}[language=JavaScript]
+const myRef = useRef(null);
+// In the HTML: <div ref={myRef}>Hello</div>
+\end{lstlisting}
+
+\textbf{How we used it in Zoffer:}
+In \texttt{Hero.jsx}, we built a fake WhatsApp chat. When a new message appears, we want the chat box to automatically scroll to the bottom. We used \texttt{useRef} to grab that specific chat box and force it to scroll.
+\begin{lstlisting}[language=JavaScript]
+const chatBodyRef = useRef(null);
+
+// When new messages arrive, scroll to the bottom smoothly!
+useEffect(() => {
+  if (chatBodyRef.current) {
+    chatBodyRef.current.scrollTo({
+      top: chatBodyRef.current.scrollHeight,
+      behavior: "smooth"
+    });
+  }
+}, [visibleMessages]); // Run this code whenever messages change
+\end{lstlisting}
+
+\subsection{4. The \texttt{.map()} Function: Looping Data into UI}
+\textbf{What is it?} This isn't a React hook, but standard JavaScript. \texttt{.map()} takes a list of data (an array) and converts it into a list of HTML elements. We use this so we don't have to copy-paste the same code 10 times.
+
+\textbf{Syntax:}
+\begin{lstlisting}[language=JavaScript]
+myArray.map((item) => {
+  return <div>{item.name}</div>
+});
+\end{lstlisting}
+
+\textbf{How we used it in Zoffer:}
+In \texttt{Features.jsx}, we have an array of 4 features. We use \texttt{.map()} to draw 4 feature cards dynamically.
+\begin{lstlisting}[language=JavaScript]
+{features.map((feature, i) => (
+  <div key={i} className="card">
+    <h3>{feature.title}</h3>
+    <p>{feature.desc}</p>
+  </div>
+))}
+\end{lstlisting}
+
+\section{Breaking Down the Project Files}
+Here is exactly what every file inside our \texttt{src/} folder does:
+
+\subsection{The Backbone Files}
+\begin{itemize}
+    \item \textbf{\texttt{main.jsx}}: The absolute starting point. It grabs the main \texttt{<div id="root">} from our HTML and tells React to inject our app inside it.
+    \item \textbf{\texttt{App.jsx}}: The "Table of Contents" of our website. It simply stacks all our components in order: it places \texttt{<Hero />} at the top, followed by \texttt{<Features />}, all the way down to \texttt{<Footer />}.
+    \item \textbf{\texttt{index.css}}: Our global style sheet. We wrote custom animations here (like making things float or glow) and defined our main Zoffer green colors so the whole site matches.
+\end{itemize}
+
+\subsection{The UI Components (Inside \texttt{src/components/})}
+\begin{itemize}
+    \item \textbf{\texttt{Navbar.jsx}}: The top menu. It uses \texttt{useState} to handle mobile clicks and \texttt{useEffect} to turn translucent when you start scrolling down.
+    \item \textbf{\texttt{Hero.jsx}}: The big top section. It contains the headline, buttons, and the complex fake WhatsApp chat that types out messages by itself using \texttt{setTimeout} delays.
+    \item \textbf{\texttt{TrustBar.jsx}}: A simple row of logos and text to show the app is safe (e.g., "Bank-grade Security").
+    \item \textbf{\texttt{Solution.jsx} \& \texttt{Problem.jsx}}: These files use CSS Grid to layout boxes side-by-side. When you hover your mouse over them, we use simple CSS to make them lift up slightly.
+    \item \textbf{\texttt{ProductDemo.jsx}}: This file contains a toggle button. We use \texttt{useState("before")} to keep track of what the user is looking at. If they click "With Zoffer", we change the state to "after" and show a completely different list of benefits.
+    \item \textbf{\texttt{Testimonials.jsx}}: Shows fake reviews. We use \texttt{setInterval} inside a \texttt{useEffect} to magically change the visible review automatically every 5 seconds.
+    \item \textbf{\texttt{StickyWhatsApp.jsx}}: A green icon sitting in the bottom right corner.
+\end{itemize}
+
+\subsection{The "Magic" Scroll Animation (\texttt{src/hooks/useReveal.js})}
+We wrote a reusable piece of code (a custom hook) so that every section gracefully slides up into view exactly when you scroll down to it. 
+It uses a browser feature called \texttt{IntersectionObserver} which quite literally "observes" if a box has entered the camera view. If it has, it sets \texttt{isVisible = true}, and our components use CSS to slide into place!
+
+\section{Conclusion}
+By breaking the website into small, manageable components, and using React's core hooks (\texttt{useState} for memory, \texttt{useEffect} for side-tasks, and \texttt{useRef} for scrolling), we were able to build a highly complex, animated website that is actually quite easy to read and modify!
+
+\end{document}
