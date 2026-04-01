@@ -65,7 +65,7 @@ export default function Features() {
       ref={ref}
       className="section-padding"
       style={{
-        background: "white",
+        background: "linear-gradient(135deg, #f8fafc 0%, #ffffff 100%)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -102,18 +102,18 @@ export default function Features() {
               alignItems: "center",
               gap: 6,
               padding: "5px 14px",
-              background: "var(--z-blue-50)",
-              border: "1px solid var(--z-blue-200)",
+              background: "#f0fdf4",
+              border: "1px solid #bbf7d0",
               borderRadius: 50,
               fontSize: 13,
               fontWeight: 500,
-              color: "var(--z-blue-600)",
+              color: "#15803d",
               marginBottom: "1rem",
             }}
           >
             ⚡ Features
           </div>
-          <h2 style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)", marginBottom: "0.75rem" }}>
+          <h2 style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)", marginBottom: "0.75rem", color: "#111827" }}>
             Everything you need,{" "}
             <span
               style={{
@@ -125,7 +125,7 @@ export default function Features() {
               nothing you don't
             </span>
           </h2>
-          <p style={{ fontSize: "1.1rem", color: "var(--z-gray-500)", lineHeight: 1.6 }}>
+          <p style={{ fontSize: "1.1rem", color: "#6b7280", lineHeight: 1.6 }}>
             Powerful AI features packed into the simplest interface — WhatsApp.
           </p>
         </div>
@@ -144,9 +144,10 @@ export default function Features() {
               style={{
                 padding: "2rem",
                 borderRadius: 20,
-                border: "1px solid var(--z-gray-100)",
-                background: "white",
-                transition: "all 0.4s var(--ease-smooth)",
+                border: "1px solid rgba(0,0,0,0.05)",
+                background: "rgba(255,255,255,0.7)",
+                backdropFilter: "blur(12px)",
+                transition: "all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 cursor: "default",
                 position: "relative",
                 overflow: "hidden",
@@ -155,15 +156,17 @@ export default function Features() {
                 transitionDelay: `${i * 120}ms`,
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-6px)";
-                e.currentTarget.style.boxShadow = "var(--shadow-xl)";
-                e.currentTarget.style.borderColor = "var(--z-green-200)";
+                e.currentTarget.style.transform = "translateY(-8px)";
+                e.currentTarget.style.boxShadow = "0 20px 40px -10px rgba(0,0,0,0.08)";
+                e.currentTarget.style.borderColor = "rgba(0,0,0,0.1)";
+                e.currentTarget.style.background = "rgba(255,255,255,0.9)";
                 e.currentTarget.querySelector(".feature-icon").style.transform = "scale(1.1) rotate(-5deg)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "translateY(0)";
                 e.currentTarget.style.boxShadow = "none";
-                e.currentTarget.style.borderColor = "var(--z-gray-100)";
+                e.currentTarget.style.borderColor = "rgba(0,0,0,0.05)";
+                e.currentTarget.style.background = "rgba(255,255,255,0.7)";
                 e.currentTarget.querySelector(".feature-icon").style.transform = "scale(1) rotate(0)";
               }}
             >
@@ -204,7 +207,7 @@ export default function Features() {
                   fontSize: "1.15rem",
                   fontWeight: 700,
                   marginBottom: "0.6rem",
-                  color: "var(--z-gray-900)",
+                  color: "#111827",
                 }}
               >
                 {f.title}
@@ -212,9 +215,9 @@ export default function Features() {
 
               <p
                 style={{
-                  fontSize: "0.9rem",
-                  color: "var(--z-gray-500)",
-                  lineHeight: 1.7,
+                  fontSize: "0.95rem",
+                  color: "#6b7280",
+                  lineHeight: 1.6,
                 }}
               >
                 {f.desc}

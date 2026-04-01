@@ -37,7 +37,7 @@ export default function HowItWorks() {
       ref={ref}
       className="section-padding"
       style={{
-        background: "var(--gradient-dark)",
+        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -74,12 +74,12 @@ export default function HowItWorks() {
               alignItems: "center",
               gap: 6,
               padding: "5px 14px",
-              background: "rgba(24,184,101,0.1)",
-              border: "1px solid rgba(24,184,101,0.2)",
+              background: "rgba(34, 197, 94, 0.1)",
+              border: "1px solid rgba(34, 197, 94, 0.2)",
               borderRadius: 50,
               fontSize: 13,
               fontWeight: 500,
-              color: "var(--z-green-300)",
+              color: "#4ade80",
               marginBottom: "1rem",
             }}
           >
@@ -89,12 +89,12 @@ export default function HowItWorks() {
             style={{
               fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
               marginBottom: "0.75rem",
-              color: "white",
+              color: "#f8fafc",
             }}
           >
             Three steps. That's it.
           </h2>
-          <p style={{ fontSize: "1.1rem", color: "var(--z-gray-400)", lineHeight: 1.6 }}>
+          <p style={{ fontSize: "1.1rem", color: "#9ca3af", lineHeight: 1.6 }}>
             No onboarding. No training. No setup fees. Just start forwarding.
           </p>
         </div>
@@ -117,10 +117,28 @@ export default function HowItWorks() {
                 display: "flex",
                 gap: "2rem",
                 position: "relative",
+                background: "rgba(255, 255, 255, 0.02)",
+                border: "1px solid rgba(255, 255, 255, 0.05)",
+                borderRadius: "20px",
+                padding: "2rem",
+                marginTop: i > 0 ? "1rem" : "0",
+                backdropFilter: "blur(12px)",
                 opacity: isVisible ? 1 : 0,
-                transform: isVisible ? "translateX(0)" : "translateX(-30px)",
-                transition: "all 0.7s var(--ease-smooth)",
-                transitionDelay: `${i * 200}ms`,
+                transform: isVisible ? "translateY(0)" : "translateY(30px)",
+                transition: "all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                transitionDelay: `${i * 150}ms`,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-6px)";
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.04)";
+                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                e.currentTarget.style.boxShadow = "0 20px 40px -10px rgba(0,0,0,0.5)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.background = "rgba(255, 255, 255, 0.02)";
+                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.05)";
+                e.currentTarget.style.boxShadow = "none";
               }}
             >
               {/* Timeline */}
@@ -151,52 +169,45 @@ export default function HowItWorks() {
                 >
                   {step.emoji}
                 </div>
-                {i < steps.length - 1 && (
-                  <div
-                    style={{
-                      width: 2,
-                      flex: 1,
-                      minHeight: 40,
-                      background: `linear-gradient(to bottom, ${step.color}40, ${steps[i + 1].color}40)`,
-                    }}
-                  />
-                )}
+
               </div>
 
               {/* Content */}
               <div
                 style={{
-                  paddingBottom: i < steps.length - 1 ? "2.5rem" : 0,
-                  paddingTop: 8,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
                 }}
               >
                 <div
                   style={{
-                    fontSize: 11,
-                    fontWeight: 600,
+                    fontSize: 12,
+                    fontWeight: 700,
                     color: step.color,
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
-                    marginBottom: 4,
+                    marginBottom: 8,
                   }}
                 >
                   Step {step.number}
                 </div>
                 <h3
                   style={{
-                    fontSize: "1.25rem",
+                    fontSize: "1.35rem",
                     fontWeight: 700,
-                    color: "white",
-                    marginBottom: 6,
+                    color: "#f8fafc",
+                    marginBottom: 8,
                   }}
                 >
                   {step.title}
                 </h3>
                 <p
                   style={{
-                    fontSize: "0.95rem",
-                    color: "var(--z-gray-400)",
+                    fontSize: "1rem",
+                    color: "#9ca3af",
                     lineHeight: 1.6,
+                    margin: 0,
                   }}
                 >
                   {step.desc}

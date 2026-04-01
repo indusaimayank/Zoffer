@@ -1,9 +1,7 @@
 import React from "react";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import TrustBar from "./components/TrustBar";
-import Problem from "./components/Problem";
-import Solution from "./components/Solution";
+import HeroFlow from "./components/HeroFlow";
+
 import Features from "./components/Features";
 import HowItWorks from "./components/HowItWorks";
 import ProductDemo from "./components/ProductDemo";
@@ -12,15 +10,15 @@ import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
 import StickyWhatsApp from "./components/StickyWhatsApp";
 import Chatbot from "./components/Chatbot";
+import Loader from "./components/Loader";
 
 const App = () => {
   return (
     <div>
+      <Loader />
       <Navbar />
-      <Hero />
-      <TrustBar />
-      <Problem />
-      <Solution />
+      <HeroFlow />
+
       <Features />
       <HowItWorks />
       <ProductDemo />

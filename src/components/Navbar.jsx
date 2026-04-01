@@ -8,7 +8,6 @@ export default function Navbar() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("zoffer-theme");
       if (saved) return saved === "dark";
-      return window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
     return false;
   });
